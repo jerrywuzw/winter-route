@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jerry & Michelle · Winter Route</title>
+<style>
+:root{--bg:#0A0E1A;--fg:#EEF2FA;--mut:#8C97AE;--sub:#B9C3D8;--ice:#8FD3FF;--red:#FF5A5F;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background-image:linear-gradient(rgba(143,211,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,211,255,.05) 1px,transparent 1px);background-size:64px 64px;overflow-x:hidden}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.snowbox{position:absolute;inset:0 0 auto 0;height:760px;pointer-events:none;overflow:hidden}
+.snow{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(780px)}}
+header{position:relative;padding:88px 0 64px;display:flex;flex-wrap:wrap;align-items:center;gap:40px}
+.hero-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.kicker{display:flex;gap:12px;align-items:center;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--ice)}
+.kicker b{font-family:var(--serif);font-size:20px;letter-spacing:0}
+h1{margin:0;font-weight:800;font-size:clamp(52px,9vw,112px);line-height:.92;letter-spacing:-.045em}
+h1 span{color:var(--red)}
+.lead{margin:0;max-width:560px;font-size:19px;line-height:1.6;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500}
+.scene{perspective:1000px;display:flex;align-items:center;justify-content:center}
+.hero-cube-box{flex:1 1 280px;min-height:360px}
+.cube{position:relative;transform-style:preserve-3d;animation:spin 22s linear infinite}
+.cube.sm{animation-duration:12s}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes spin{0%{transform:rotateX(-18deg) rotateY(0)}50%{transform:rotateX(18deg) rotateY(180deg)}100%{transform:rotateX(-18deg) rotateY(360deg)}}
+.cn{font-family:var(--serif);font-weight:900}
+section{position:relative;padding:48px 0 72px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:36px}
+h2{margin:0;font-size:clamp(32px,4.5vw,44px);letter-spacing:-.03em}
+.hint{font-size:15px;color:var(--mut)}
+.road-box{position:relative}
+.road{position:absolute;left:40px;right:40px;top:44px;height:3px;opacity:.6;background-image:repeating-linear-gradient(90deg,var(--ice) 0 18px,transparent 18px 36px);animation:dash 1.4s linear infinite}
+@keyframes dash{to{background-position:36px 0}}
+.stops{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:28px}
+.stop{display:flex;flex-direction:column;gap:12px}
+.stop:hover .cube,.stop:active .cube{animation-duration:3s}
+.stop .scene{width:88px;height:88px}
+.s-dates{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.s-name{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.s-note{font-size:15px;line-height:1.5;color:var(--sub)}
+.s-stay{font-size:13px;color:var(--mut)}.s-stay span{color:var(--fg)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;perspective:800px}
+.tile{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:128px;padding:16px;border-radius:4px;text-align:left;font:inherit;color:var(--fg);border:1.5px solid rgba(238,242,250,.1);background:rgba(238,242,250,.03);cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-5px) rotateX(8deg)}
+.t-dow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.t-num{font-size:40px;font-weight:700;line-height:1}
+.tag{align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--bg)}
+.panel{margin-top:24px;display:flex;flex-wrap:wrap;gap:36px;padding:36px;border-radius:4px;transition:background .4s,border-color .4s}
+.p-left{flex:1 1 240px;display:flex;flex-direction:column;gap:10px}
+.p-date{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.p-title{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.p-stay{margin-top:8px;font-size:14px;color:var(--mut)}.p-stay span{color:var(--fg)}
+.p-list{flex:999 1 380px;margin:0;padding:0;list-style:none}
+.p-list li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(238,242,250,.08);font-size:18px;line-height:1.45;animation:rise .5s both}
+.p-list li i{font-style:normal;font-size:14px;color:var(--mut);min-width:28px}
+.mz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
+.mz div{padding:28px;border-radius:4px;background:rgba(238,242,250,.04);border:1px solid rgba(238,242,250,.1);display:flex;flex-direction:column;gap:12px}
+.mz b{font-family:var(--serif);font-size:25px;line-height:1.3}
+.mz span{font-size:15px;color:var(--sub)}
+.foot{margin:40px 0 0;padding-bottom:80px;font-family:var(--serif);font-size:20px;color:var(--mut);text-align:center}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (max-width:640px){.road{display:none}header{padding-top:56px}.panel{padding:24px}.p-title{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="snowbox" id="snow" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div class="hero-text rise">
+    <div class="kicker"><b>冬</b><span>Winter Route · 2026 → 2027</span></div>
+    <h1>Jerry <span>&amp;</span> Michelle</h1>
+    <p class="lead">Sixteen days, six cities, one road. From Shibuya lights to a private onsen under Mt. Fuji, through Osaka and Kyoto, back to Tokyo for New Year, then on to Shanghai and Chengdu.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="scene hero-cube-box rise" style="animation-delay:.2s">
+    <div class="cube" id="heroCube" role="img" aria-label="Spinning cube of the six cities" style="width:240px;height:240px"></div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><h2>The road</h2><span class="hint">Tap a stop to spin it</span></div>
+  <div class="road-box"><div class="road" aria-hidden="true"></div><div class="stops" id="stops"></div></div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Day by day</h2><span class="hint">Tap a day to open it</span></div>
+  <div class="days" id="days"></div>
+  <div class="panel" id="panel">
+    <div class="p-left"><span class="p-date" id="pDate"></span><span class="p-title" id="pTitle"></span><span class="tag" id="pTag"></span><span class="p-stay">Stay · <span id="pStay"></span></span></div>
+    <ol class="p-list" id="pList"></ol>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Off the MZ list, on this trip</h2></div>
+  <div class="mz" id="mz"></div>
+  <p class="foot">东京 → 富士 → 大阪 → 京都 → 东京 → 上海 → 成都</p>
+</section>
+</div>
+
+<script>
+var C={tokyo:'#FF5A5F',fuji:'#8FD3FF',osaka:'#FFB347',kyoto:'#C59BFF',shanghai:'#4DE1C1',chengdu:'#FF7AB6',travel:'#8C97AE'};
+var N={tokyo:'Tokyo',fuji:'Mt. Fuji',osaka:'Osaka',kyoto:'Kyoto',shanghai:'Shanghai',chengdu:'Chengdu',travel:'In transit'};
+function rgba(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+var ROT=['rotateY(0deg)','rotateY(90deg)','rotateY(180deg)','rotateY(-90deg)','rotateX(90deg)','rotateX(-90deg)'];
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function face(half,color,i){var f=el('div','face');f.style.transform=ROT[i]+' translateZ('+half+'px)';f.style.border='1.5px solid '+color;f.style.background=rgba(color,.14);f.style.color=color;return f}
+
+var keys=['tokyo','fuji','osaka','kyoto','shanghai','chengdu'],heroCn=['东京','富士','大阪','京都','上海','成都'];
+keys.forEach(function(k,i){
+  var c=el('span','chip',N[k]);c.style.border='1px solid '+rgba(C[k],.6);c.style.color=C[k];c.style.background=rgba(C[k],.08);document.getElementById('chips').appendChild(c);
+  var f=face(120,C[k],i);f.style.boxShadow='inset 0 0 60px '+rgba(C[k],.25);
+  f.innerHTML='<span class="cn" style="font-size:64px;line-height:1">'+heroCn[i]+'</span><span style="margin-top:14px;font-size:13px;letter-spacing:.3em;text-transform:uppercase">'+N[k]+'</span>';
+  document.getElementById('heroCube').appendChild(f);
+});
+
+var STOPS=[
+ ['tokyo','Tokyo','Dec 25 – 27','Land in Shibuya. Tsukiji, Kappabashi, Asakusa, Shibuya Sky.','Shibuya [hotel TBD]','东'],
+ ['fuji','Mt. Fuji','Dec 27 – 28','Private open-air onsen facing Fuji. Sunrise at Chureito Pagoda.','La Vista Kawaguchiko','富'],
+ ['osaka','Osaka','Dec 28 – 30','Dotonbori nights, Kuromon Market, Doguyasuji knife street.','Cross Hotel Osaka','大'],
+ ['kyoto','Kyoto','Dec 29','Day trip: Fushimi Inari early, Nishiki Market, Gion at dusk.','Day trip from Osaka','京'],
+ ['tokyo','Tokyo','Dec 30 – Jan 1','Omoide Yokocho, New Year countdown, Meiji Jingu at dawn.','Hilton Tokyo','东'],
+ ['shanghai','Shanghai','Jan 1 – 4','New year, new city. Eat and drink down a whole street.','[hotel TBD]','沪'],
+ ['chengdu','Chengdu','Jan 5 – 8','Hotpot country. Late-night Haidilao, finally.','[hotel TBD]','蓉']];
+STOPS.forEach(function(s){
+  var st=el('div','stop'),sc=el('div','scene'),cb=el('div','cube sm');cb.style.width=cb.style.height='64px';
+  for(var i=0;i<6;i++){var f=face(32,C[s[0]],i);f.className='face cn';f.style.fontSize='26px';f.textContent=s[5];cb.appendChild(f)}
+  sc.appendChild(cb);st.appendChild(sc);
+  st.appendChild(el('div','s-dates',s[2]));st.appendChild(el('div','s-name',s[1]));st.appendChild(el('div','s-note',s[3]));
+  st.appendChild(el('div','s-stay','Stay · <span>'+s[4]+'</span>'));
+  document.getElementById('stops').appendChild(st);
+});
+
+var D=[
+ ['Thu','Dec',24,'travel','Wheels up','Overnight flight',['Fly to Tokyo [flight details TBD]','Sleep on the plane, land the next day']],
+ ['Fri','Dec',25,'tokyo','Christmas in Shibuya','Shibuya [hotel TBD]',['Land and check in near Shibuya','Christmas lights walk','Easy izakaya dinner nearby']],
+ ['Sat','Dec',26,'tokyo','Full Tokyo food day','Shibuya [hotel TBD]',['Breakfast at Tsukiji outer market','Kappabashi kitchen street','Senso-ji in Asakusa','Shibuya Sky at sunset','Ramen crawl']],
+ ['Sun','Dec',27,'fuji','Onsen under Fuji','La Vista Fuji Kawaguchiko',['Fuji Excursion train from Shinjuku','Afternoon walk around Lake Kawaguchi','Private open-air onsen, Fuji-facing','Kaiseki dinner','Write each other letters']],
+ ['Mon','Dec',28,'osaka','Sunrise, then Osaka','Cross Hotel Osaka',['Sunrise at Chureito Pagoda','Ryokan breakfast','Bus to Mishima, shinkansen to Osaka','Dotonbori at night']],
+ ['Tue','Dec',29,'kyoto','Kyoto day trip','Cross Hotel Osaka',['Fushimi Inari before the crowds','Graze through Nishiki Market','Gion at dusk','Back to Osaka for dinner']],
+ ['Wed','Dec',30,'tokyo','Knives, then Tokyo','Hilton Tokyo',['Doguyasuji knife street','Kuromon Market','Shinkansen back to Tokyo','Omoide Yokocho for yakitori']],
+ ['Thu','Dec',31,'tokyo',"New Year's Eve",'Hilton Tokyo',['Ameyoko year-end market','Toshikoshi soba for luck','Countdown at the Hilton']],
+ ['Fri','Jan',1,'shanghai','Hatsumode, then Shanghai','[Shanghai hotel TBD]',['First shrine visit at Meiji Jingu','Fly to Shanghai [flight TBD]']],
+ ['Sat','Jan',2,'shanghai','Shanghai','[Shanghai hotel TBD]',['上海螺丝厂动物园观光','[Plan together]']],
+ ['Sun','Jan',3,'shanghai','Shanghai','[Shanghai hotel TBD]',['上海饮晒整条街: eat and drink down a whole street','[Plan together]']],
+ ['Mon','Jan',4,'shanghai','Shanghai','[Shanghai hotel TBD]',['[Plan together]','Head to Chengdu [date TBD]']],
+ ['Tue','Jan',5,'chengdu','Chengdu','[Chengdu hotel TBD]',['[Plan together]']],
+ ['Wed','Jan',6,'chengdu','Chengdu','[Chengdu hotel TBD]',['Late-night Haidilao','[Plan together]']],
+ ['Thu','Jan',7,'chengdu','Chengdu','[Chengdu hotel TBD]',['[Plan together]']],
+ ['Fri','Jan',8,'chengdu','Last day','[Chengdu hotel TBD]',['[Plan together]']]];
+var tiles=[];
+function tagStyle(t,k){t.textContent=N[k];t.style.background=C[k]}
+function pick(i){
+  var d=D[i],k=d[3],c=C[k];
+  tiles.forEach(function(t,j){var on=j===i,kk=D[j][3];t.setAttribute('aria-pressed',on);t.style.borderColor=on?C[kk]:'rgba(238,242,250,.1)';t.style.background=on?rgba(C[kk],.16):'rgba(238,242,250,.03)';t.style.boxShadow=on?'0 18px 40px '+rgba(C[kk],.25):'none'});
+  document.getElementById('pDate').textContent=d[0]+' · '+d[1]+' '+d[2];
+  document.getElementById('pTitle').textContent=d[4];
+  tagStyle(document.getElementById('pTag'),k);
+  document.getElementById('pStay').textContent=d[5];
+  var p=document.getElementById('panel');p.style.background='linear-gradient(135deg,'+rgba(c,.14)+',rgba(238,242,250,.02))';p.style.border='1px solid '+rgba(c,.4);
+  var L=document.getElementById('pList');L.innerHTML='';
+  d[6].forEach(function(t,n){var li=el('li');li.style.animationDelay=(n*.06)+'s';li.appendChild(el('i',null,'0'+(n+1)));li.appendChild(document.createTextNode(t));L.appendChild(li)});
+}
+D.forEach(function(d,i){
+  var b=el('button','tile');b.type='button';
+  b.appendChild(el('span','t-dow',d[0]+' · '+d[1]));b.appendChild(el('span','t-num',d[2]));
+  var t=el('span','tag');tagStyle(t,d[3]);b.appendChild(t);
+  b.onclick=function(){pick(i)};tiles.push(b);document.getElementById('days').appendChild(b);
+});
+pick(1);
+
+[['给互相写信','Write each other letters · the onsen night at Fuji'],['上海螺丝厂动物园观光','Shanghai · Jan 2'],['上海饮晒整条街','Shanghai · Jan 3'],['Late night 海底捞','Chengdu, where hotpot lives']].forEach(function(m){
+  var d=el('div');d.appendChild(el('b',null,m[0]));d.appendChild(el('span',null,m[1]));document.getElementById('mz').appendChild(d);
+});
+var sb=document.getElementById('snow');
+for(var i=0;i<30;i++){var s=el('div','snow'),z=2+(i*7)%4;s.style.left=((i*37)%100)+'%';s.style.width=s.style.height=z+'px';s.style.opacity=.25+((i*13)%50)/100;s.style.animationDuration=(9+(i*11)%12)+'s';s.style.animationDelay='-'+((i*5)%14)+'s';sb.appendChild(s)}
+</script>
+</body>
+</html>
